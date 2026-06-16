@@ -1,4 +1,4 @@
-# CUHK SZ News Impact Sentiment Agent
+# News Impact Sentiment Agent CUHK SZ
 
 AI-powered workspace for turning breaking news into structured industry-chain, market-sentiment, A-share and US-equity impact analysis.
 
@@ -123,7 +123,7 @@ git init
 git add .
 git commit -m "Initial release"
 git branch -M main
-git remote add origin git@github.com:<your-name>/cuhk-sz-news-impact-sentiment-agent.git
+git remote add origin git@github.com:<your-name>/news-impact-sentiment-agent-cuhk-sz.git
 git push -u origin main
 ```
 
@@ -145,8 +145,8 @@ The app is a React + Express single-service project.
 Docker:
 
 ```bash
-docker build -t cuhk-sz-news-impact-sentiment-agent .
-docker run --rm -p 8787:8787 --env-file .env cuhk-sz-news-impact-sentiment-agent
+docker build -t news-impact-sentiment-agent-cuhk-sz .
+docker run --rm -p 8787:8787 --env-file .env news-impact-sentiment-agent-cuhk-sz
 ```
 
 ## Security

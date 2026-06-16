@@ -1,7 +1,7 @@
 {
-  "name": "cuhk-sz-news-impact-sentiment-agent",
+  "name": "news-impact-sentiment-agent-cuhk-sz",
   "version": "1.0.0",
-  "description": "CUHK SZ AI news impact and market sentiment inference workspace for industry chains, A-shares and US equities.",
+  "description": "AI news impact and market sentiment inference workspace for industry chains, A-shares and US equities, CUHK SZ.",
   "private": false,
   "type": "module",
   "license": "MIT",

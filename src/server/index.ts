@@ -58,5 +58,5 @@ if (existsSync(clientIndex)) {
 }
 
 app.listen(port, () => {
-  console.log(`CUHK SZ News Impact Sentiment Agent listening on http://127.0.0.1:${port}`);
+  console.log(`News Impact Sentiment Agent CUHK SZ listening on http://127.0.0.1:${port}`);
 });

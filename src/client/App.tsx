@@ -108,7 +108,7 @@ export default function App() {
               <BrainCircuit size={21} />
             </div>
             <div>
-              <h1>CUHK SZ News Impact Agent</h1>
+              <h1>News Impact Agent CUHK SZ</h1>
               <p>产业链与市场情绪推演台</p>
             </div>
           </div>
