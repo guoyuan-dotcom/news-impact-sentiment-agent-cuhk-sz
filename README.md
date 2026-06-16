@@ -1,4 +1,4 @@
-# News Impact Sentiment Agent CUHK SZ
+# News Impact Sentiment Agent_CUHKSZ
 
 A structured research workspace for converting breaking news into industry-chain analysis, market sentiment inference, and A-share / US-equity impact mapping.
 
@@ -6,7 +6,7 @@ A structured research workspace for converting breaking news into industry-chain
 
 ## Overview
 
-News Impact Sentiment Agent CUHK SZ is designed for event-driven market research. It takes unstructured news as input and produces a structured assessment covering the event narrative, affected industries, equity mappings, scenario probabilities, monitoring indicators, and risk factors.
+News Impact Sentiment Agent_CUHKSZ is designed for event-driven market research. It takes unstructured news as input and produces a structured assessment covering the event narrative, affected industries, equity mappings, scenario probabilities, monitoring indicators, and risk factors.
 
 The application supports Kimi / Moonshot and OpenAI-compatible chat completion APIs, with a built-in demo mode for interface review and presentation.
 
