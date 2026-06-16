@@ -1,10 +1,16 @@
 # News Impact Sentiment Agent CUHK SZ
 
-AI-powered workspace for turning breaking news into structured industry-chain, market-sentiment, A-share and US-equity impact analysis.
+A structured research workspace for converting breaking news into industry-chain analysis, market sentiment inference, and A-share / US-equity impact mapping.
 
 ![Workspace](docs/screenshots/01-workspace.png)
 
-## Preview
+## Overview
+
+News Impact Sentiment Agent CUHK SZ is designed for event-driven market research. It takes unstructured news as input and produces a structured assessment covering the event narrative, affected industries, equity mappings, scenario probabilities, monitoring indicators, and risk factors.
+
+The application supports Kimi / Moonshot and OpenAI-compatible chat completion APIs, with a built-in demo mode for interface review and presentation.
+
+## Screenshots
 
 ![Report Overview](docs/screenshots/02-report-overview.png)
 
@@ -14,35 +20,28 @@ AI-powered workspace for turning breaking news into structured industry-chain, m
 
 ![Scenario Analysis](docs/screenshots/04-scenarios.png)
 
-## Features
+## Core Capabilities
 
-- Paste any news, policy note, announcement, or research excerpt.
-- Analyze industry-chain impact, market tone, A-share mapping and US-equity mapping.
-- Supports Kimi / Moonshot and OpenAI-compatible Chat Completions APIs.
-- Defaults to Kimi model `kimi-k2.7-code` and base URL `https://api.moonshot.cn/v1`.
-- Works in demo mode when no API key is configured.
-- Keeps API keys out of source control: use `.env` or paste a key for one request only.
-- Exports structured JSON for downstream research workflows.
+- Event summary and market-tone classification
+- Industry-chain impact scoring
+- A-share and US-equity mapping
+- Bull / base / bear scenario analysis
+- Monitoring indicators for follow-up research
+- Structured JSON export for downstream workflows
+- Standard and deep analysis modes
+
+## Model Providers
+
+| Provider | Default Model | Base URL |
+|---|---|---|
+| Kimi / Moonshot | `kimi-k2.7-code` | `https://api.moonshot.cn/v1` |
+| OpenAI-compatible | `gpt-5.5` | `https://api.openai.com/v1` |
 
 ## Quick Start
-
-Requirements:
-
-```text
-Node.js >= 20
-npm >= 10
-```
-
-Install:
 
 ```bash
 npm install
 cp .env.example .env
-```
-
-Development:
-
-```bash
 npm run dev
 ```
 
@@ -59,30 +58,21 @@ npm run build
 npm run start
 ```
 
-Default production URL:
+## Configuration
 
-```text
-http://127.0.0.1:8787
-```
+Runtime configuration is provided through environment variables:
 
-## Environment
+| Variable | Purpose |
+|---|---|
+| `PORT` | Express server port |
+| `MOONSHOT_API_KEY` | Moonshot provider credential |
+| `MOONSHOT_MODEL` | Moonshot model name |
+| `MOONSHOT_BASE_URL` | Moonshot-compatible API base URL |
+| `OPENAI_API_KEY` | OpenAI-compatible provider credential |
+| `OPENAI_MODEL` | OpenAI-compatible model name |
+| `OPENAI_BASE_URL` | OpenAI-compatible API base URL |
 
-`.env.example` contains empty placeholders only:
-
-```env
-PORT=8787
-NODE_ENV=development
-
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-5.5
-OPENAI_BASE_URL=https://api.openai.com/v1
-
-MOONSHOT_API_KEY=
-MOONSHOT_MODEL=kimi-k2.7-code
-MOONSHOT_BASE_URL=https://api.moonshot.cn/v1
-```
-
-If server-side keys are empty, the UI can pass a key for the current request. If both are empty, the app returns a demo report.
+The included `.env.example` provides a clean configuration template.
 
 ## API
 
@@ -93,70 +83,29 @@ Content-Type: application/json
 
 ```json
 {
-  "news": "新闻正文",
+  "news": "新闻正文、公告、政策摘要或研报摘录",
   "provider": "kimi",
-  "apiKey": "optional per-request key",
   "model": "kimi-k2.7-code",
   "baseUrl": "https://api.moonshot.cn/v1",
   "mode": "fast"
 }
 ```
 
-`provider`:
-
-```text
-kimi
-openai
-```
-
-`mode`:
+Supported modes:
 
 ```text
 fast
 deep
 ```
 
-## GitHub Release
+## Tech Stack
 
-```bash
-git init
-git add .
-git commit -m "Initial release"
-git branch -M main
-git remote add origin git@github.com:<your-name>/news-impact-sentiment-agent-cuhk-sz.git
-git push -u origin main
-```
+- React
+- TypeScript
+- Vite
+- Express
+- OpenAI-compatible Chat Completions API
 
-Recommended release check:
+## Research Note
 
-```bash
-npm ci
-npm run build
-```
-
-## Deployment
-
-The app is a React + Express single-service project.
-
-- `npm run build` creates `dist/`.
-- `npm run start` serves `/api/analyze` and the built frontend.
-- Deploy to any Node.js 20 host such as Render, Railway, Fly.io, a VPS, or Docker.
-
-Docker:
-
-```bash
-docker build -t news-impact-sentiment-agent-cuhk-sz .
-docker run --rm -p 8787:8787 --env-file .env news-impact-sentiment-agent-cuhk-sz
-```
-
-## Security
-
-- Do not commit real API keys.
-- `.env` and `.env.*` are ignored.
-- `.env.example` contains empty placeholders only.
-- The browser input key is used for a single request and is not written to files.
-- For public deployment, prefer server-side environment variables.
-
-## Disclaimer
-
-This project is for research assistance only. It does not provide investment advice. Model output can be wrong, incomplete, or stale. Verify facts, liquidity, valuation, position sizing and risk independently before making decisions.
+This project is a research-assistance interface for structuring market reasoning. Outputs should be treated as analytical drafts and reviewed against primary sources, market data, liquidity, valuation, and risk constraints before use.
